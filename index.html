@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON LÚNA — Moda Contemporánea | Tienda de Ropa Colombia</title>
+  <meta name="description" content="Maison Lúna: moda contemporánea, minimalista y elegante. Descubre nuestras colecciones exclusivas para mujer y hombre en nuestras tiendas en Medellín, Bogotá y Cali. Envíos a toda Colombia." />
+  <meta name="keywords" content="ropa moda Colombia, tienda ropa Medellín, ropa elegante, moda contemporánea, colecciones mujer, colecciones hombre, boutique Colombia" />
+  <link rel="canonical" href="https://maisonluna.co/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F2EE;
+      --warm-white: #FAFAF8;
+      --charcoal: #1A1A1A;
+      --mid-grey: #6B6B6B;
+      --light-grey: #C8C4BE;
+      --sand: #D4C9B8;
+      --accent: #8B7355;
+      --accent-light: #B5A08A;
+      --black: #0D0D0D;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { transform: scaleX(0); } to { transform: scaleX(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 0 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      background: rgba(250,250,248,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-grey);
+      animation: fadeIn .6s ease both;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex; gap: 1.2rem; align-items: center;
+    }
+    .nav-icon {
+      background: none; border: none; cursor: pointer;
+      color: var(--charcoal); font-size: 1rem;
+      transition: color .2s;
+    }
+    .nav-icon:hover { color: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 22px; height: 1px; background: var(--charcoal); display: block; }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--warm-white);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      text-decoration: none;
+      letter-spacing: .06em;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      background: none; border: none; font-size: 1.6rem; cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 6rem;
+      animation: fadeUp .9s ease .2s both;
+    }
+    .hero-tag {
+      font-family: var(--sans);
+      font-size: .68rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: .92rem;
+      color: var(--mid-grey);
+      max-width: 380px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--black);
+      color: #fff;
+      padding: .85rem 2.2rem;
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: .85rem 2.2rem;
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      transition: background .25s, color .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: #fff; transform: translateY(-2px); }
+
+    .hero-image {
+      position: relative; overflow: hidden;
+      animation: fadeIn 1.2s ease .4s both;
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.96) contrast(1.02);
+      transition: transform 8s ease;
+    }
+    .hero-image:hover img { transform: scale(1.03); }
+    .hero-badge {
+      position: absolute; bottom: 2.5rem; left: -1px;
+      background: var(--cream);
+      padding: 1.2rem 2rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 6rem; }
+    .section-label {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--accent);
+      margin-bottom: 2rem;
+      transform-origin: left;
+    }
+    .text-center { text-align: center; }
+    .text-center .divider { margin-left: auto; margin-right: auto; }
+
+    /* ── COLECCIONES HIGHLIGHT ── */
+    #colecciones {
+      background: var(--cream);
+      padding: 6rem 6rem;
+    }
+    .collections-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 480px;
+      gap: 1rem;
+    }
+    .collection-card {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .collection-card:first-child { grid-row: span 1; }
+    .collection-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .collection-card:hover img { transform: scale(1.05); }
+    .collection-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.5) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 1.8rem;
+    }
+    .collection-info h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: .04em;
+    }
+    .collection-info span {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+    }
+    .collection-side {
+      display: grid; grid-template-rows: 1fr 1fr; gap: 1rem;
+      grid-column: span 1;
+    }
+    .collection-side .collection-card { height: 100%; }
+
+    /* ── PRODUCTOS ── */
+    #catalogo { padding: 6rem 6rem; }
+    .products-filters {
+      display: flex; gap: 1.5rem; margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .5rem 1.5rem;
+      border: 1px solid var(--light-grey);
+      background: none;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--charcoal);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem 1.2rem;
+    }
+    .product-card {
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-img {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .product-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.06); }
+    .product-badge {
+      position: absolute; top: .8rem; left: .8rem;
+      background: var(--black);
+      color: #fff;
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+    }
+    .product-badge.promo { background: var(--accent); }
+    .product-actions {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(10,10,10,.85);
+      display: flex; align-items: center; justify-content: center;
+      padding: .9rem;
+      opacity: 0; transform: translateY(100%);
+      transition: all .3s ease;
+    }
+    .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+    .product-actions button {
+      font-family: var(--sans);
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #fff;
+      background: none; border: none;
+      cursor: pointer;
+    }
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: .25rem;
+    }
+    .product-category {
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid-grey);
+      margin-bottom: .5rem;
+    }
+    .product-price {
+      font-family: var(--sans);
+      font-size: .9rem;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+    .product-price .old { color: var(--light-grey); text-decoration: line-through; margin-right: .5rem; font-size: .8rem; }
+    .product-sizes {
+      display: flex; gap: .4rem; margin-top: .5rem;
+    }
+    .size-dot {
+      font-size: .6rem;
+      letter-spacing: .05em;
+      color: var(--mid-grey);
+      border: 1px solid var(--light-grey);
+      padding: .15rem .35rem;
+    }
+    .see-more-wrap { text-align: center; margin-top: 3rem; }
+
+    /* ── PRODUCT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--warm-white);
+      max-width: 900px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      animation: fadeUp .4s ease;
+    }
+    .modal-images { position: relative; background: var(--cream); }
+    .modal-images img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 2.5rem; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--warm-white); border: none;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem; z-index: 10;
+    }
+    .modal-tag { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .modal-title { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; margin-bottom: .5rem; }
+    .modal-price { font-size: 1.3rem; font-weight: 400; margin-bottom: 1.5rem; }
+    .modal-price .old { color: var(--light-grey); text-decoration: line-through; font-size: 1rem; margin-right: .5rem; }
+    .modal-section { font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; margin-bottom: .6rem; color: var(--mid-grey); }
+    .modal-sizes { display: flex; gap: .6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .modal-size-btn {
+      width: 42px; height: 42px; border: 1px solid var(--light-grey);
+      background: none; cursor: pointer; font-size: .8rem; font-family: var(--sans);
+      transition: all .2s;
+    }
+    .modal-size-btn:hover, .modal-size-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+    .modal-colors { display: flex; gap: .6rem; margin-bottom: 1.5rem; }
+    .color-swatch {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid transparent; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .color-swatch.active, .color-swatch:hover { border-color: var(--charcoal); }
+    .modal-desc { font-size: .88rem; color: var(--mid-grey); line-height: 1.8; margin-bottom: 1.5rem; }
+    .modal-material { font-size: .82rem; color: var(--mid-grey); margin-bottom: 2rem; }
+    .modal-material strong { color: var(--charcoal); }
+    .size-guide-link { font-size: .7rem; letter-spacing: .1em; text-decoration: underline; color: var(--accent); cursor: pointer; margin-bottom: 1.5rem; display: block; }
+    .add-cart-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--black);
+      color: #fff;
+      border: none; cursor: pointer;
+      font-family: var(--sans);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: background .25s;
+    }
+    .add-cart-btn:hover { background: var(--accent); }
+    .return-note { font-size: .72rem; color: var(--mid-grey); text-align: center; margin-top: 1rem; }
+
+    /* ── BANNER PROMO ── */
+    .promo-banner {
+      background: var(--black);
+      color: #fff;
+      padding: 5rem 6rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .promo-banner h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+    .promo-banner h2 em { font-style: italic; color: var(--accent-light); }
+    .promo-banner p { color: rgba(255,255,255,.65); font-size: .9rem; margin-bottom: 1.5rem; }
+    .btn-white {
+      background: #fff; color: var(--black);
+      padding: .85rem 2.2rem;
+      font-family: var(--sans);
+      font-size: .72rem; letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none; display: inline-block;
+      transition: background .2s, color .2s;
+    }
+    .btn-white:hover { background: var(--accent-light); }
+
+    /* ── SUCURSALES ── */
+    #sucursales { padding: 6rem 6rem; background: var(--cream); }
+    .branches-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3rem;
+    }
+    .branch-card {
+      background: var(--warm-white);
+      overflow: hidden;
+    }
+    .branch-img { aspect-ratio: 4/3; overflow: hidden; }
+    .branch-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .branch-card:hover .branch-img img { transform: scale(1.04); }
+    .branch-body { padding: 1.8rem; }
+    .branch-city {
+      font-size: .65rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .4rem;
+    }
+    .branch-name {
+      font-family: var(--serif); font-size: 1.3rem;
+      font-weight: 400; margin-bottom: 1rem;
+    }
+    .branch-detail {
+      display: flex; gap: .7rem; align-items: flex-start;
+      font-size: .82rem; color: var(--mid-grey);
+      margin-bottom: .6rem;
+    }
+    .branch-detail svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* ── SOBRE NOSOTROS ── */
+    #nosotros {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 0;
+    }
+    .nosotros-image { position: relative; min-height: 600px; overflow: hidden; }
+    .nosotros-image img { width: 100%; height: 100%; object-fit: cover; }
+    .nosotros-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem;
+    }
+    .nosotros-content p {
+      font-size: .9rem; color: var(--mid-grey);
+      line-height: 1.9; margin-bottom: 1.2rem;
+    }
+    .nosotros-values {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem; margin-top: 2rem;
+    }
+    .value-item { border-left: 2px solid var(--accent); padding-left: 1rem; }
+    .value-item h4 {
+      font-family: var(--serif); font-size: 1rem; margin-bottom: .2rem;
+    }
+    .value-item p { font-size: .8rem; color: var(--mid-grey); margin: 0; }
+
+    /* ── CONTACTO ── */
+    #contacto { padding: 6rem 6rem; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; margin-top: 3rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; margin-bottom: 2rem; align-items: flex-start;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border: 1px solid var(--light-grey);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-label { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .contact-value { font-size: .92rem; color: var(--charcoal); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      border: 1px solid var(--light-grey);
+      padding: .9rem 1rem;
+      font-family: var(--sans);
+      font-size: .85rem;
+      background: transparent;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { height: 130px; resize: none; }
+
+    /* ── LEGALES TABS ── */
+    #legales { padding: 6rem 6rem; background: var(--cream); }
+    .tabs { display: flex; gap: 0; margin-bottom: 2rem; border-bottom: 1px solid var(--light-grey); flex-wrap: wrap; }
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .8rem 1.8rem;
+      background: none; border: none; cursor: pointer;
+      color: var(--mid-grey);
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+    }
+    .tab-btn.active { color: var(--charcoal); border-bottom-color: var(--accent); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn .3s ease; }
+    .legal-text h3 {
+      font-family: var(--serif); font-size: 1.1rem;
+      margin: 1.5rem 0 .5rem;
+    }
+    .legal-text p { font-size: .87rem; color: var(--mid-grey); line-height: 1.9; margin-bottom: 1rem; }
+    .legal-text ul { list-style: none; padding: 0; }
+    .legal-text ul li {
+      font-size: .87rem; color: var(--mid-grey); line-height: 1.9;
+      padding-left: 1.2rem; position: relative; margin-bottom: .4rem;
+    }
+    .legal-text ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: rgba(255,255,255,.7);
+      padding: 4rem 6rem 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.6rem; font-weight: 600;
+      color: #fff; letter-spacing: .18em;
+      margin-bottom: 1rem; display: block;
+    }
+    .footer-about { font-size: .82rem; line-height: 1.9; max-width: 280px; }
+    .footer-social { display: flex; gap: .8rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem;
+      transition: all .2s;
+    }
+    .social-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .footer-col h4 {
+      font-family: var(--sans); font-size: .65rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: #fff; margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a {
+      font-size: .82rem; color: rgba(255,255,255,.55);
+      text-decoration: none; transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: .75rem; color: rgba(255,255,255,.35); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-bottom-links a { font-size: .72rem; color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+    .footer-bottom-links a:hover { color: var(--accent-light); }
+
+    /* ── TOAST NOTIFICATION ── */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--black); color: #fff;
+      padding: .9rem 2rem; font-size: .82rem; letter-spacing: .05em;
+      z-index: 3000; opacity: 0;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .collections-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .collection-side { grid-template-rows: 240px 240px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      section, #catalogo, #sucursales, #contacto, #legales, footer { padding: 4rem 2.5rem; }
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #inicio { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+      .hero-text { padding: 4rem 2.5rem; order: 2; }
+      .hero-image { height: 50vw; min-height: 300px; order: 1; }
+      .collections-grid { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+      .collection-card { height: 260px; }
+      .collection-side { grid-column: 1; grid-template-columns: 1fr 1fr; grid-template-rows: 200px; }
+      .collection-side .collection-card { height: 200px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .branches-grid { grid-template-columns: 1fr; }
+      #nosotros { grid-template-columns: 1fr; }
+      .nosotros-image { min-height: 300px; }
+      .nosotros-content { padding: 3rem 2.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .promo-banner { grid-template-columns: 1fr; padding: 4rem 2.5rem; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-images { height: 300px; }
+      footer, .footer-top { padding: 3rem 2rem 1.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 540px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+      .hero-title { font-size: 2.4rem; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .nosotros-values { grid-template-columns: 1fr; }
+      .collection-side { grid-template-columns: 1fr; grid-template-rows: 200px 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ NAV ════════════════════ -->
+<nav role="navigation" aria-label="Menú principal">
+  <a href="#inicio" class="nav-logo" aria-label="Maison Lúna — inicio">MAISON LÚNA</a>
+  <ul class="nav-links">
+    <li><a href="#colecciones">Colecciones</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#sucursales">Sucursales</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Buscar">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="hamburger" id="menuBtn" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <button class="mobile-close" id="menuClose" aria-label="Cerrar menú">✕</button>
+  <a href="#inicio" class="mobile-link">Inicio</a>
+  <a href="#colecciones" class="mobile-link">Colecciones</a>
+  <a href="#catalogo" class="mobile-link">Catálogo</a>
+  <a href="#sucursales" class="mobile-link">Sucursales</a>
+  <a href="#nosotros" class="mobile-link">Nosotros</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+</div>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<main>
+<section id="inicio" aria-label="Presentación de la tienda">
+  <div class="hero-text">
+    <p class="hero-tag">Nueva colección — Temporada 2025</p>
+    <h1 class="hero-title">Viste la <em>esencia</em><br>de lo que eres</h1>
+    <p class="hero-desc">Prendas de diseño contemporáneo, confeccionadas con materiales de calidad para quienes aprecian el detalle y la elegancia sin esfuerzo.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver catálogo</a>
+      <a href="#colecciones" class="btn-outline">Colecciones</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80" alt="Modelo con ropa contemporánea de Maison Lúna, colección 2025" loading="eager" />
+    <div class="hero-badge">3 sucursales en Colombia</div>
+  </div>
+</section>
+
+<!-- ════════════════════ COLECCIONES ════════════════════ -->
+<section id="colecciones" aria-labelledby="col-heading">
+  <div class="collections-header">
+    <div>
+      <p class="section-label">Temporada actual</p>
+      <h2 class="section-title" id="col-heading">Colecciones <em>destacadas</em></h2>
+    </div>
+    <a href="#catalogo" class="btn-outline">Ver todo</a>
+  </div>
+  <div class="collections-grid reveal">
+    <div class="collection-card" onclick="scrollTo({top:document.getElementById('catalogo').offsetTop-80,behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=900&q=80" alt="Colección Minimal — ropa mujer Maison Lúna" loading="lazy" />
+      <div class="collection-overlay">
+        <div class="collection-info">
+          <span>Mujer · 2025</span>
+          <h3>Colección Minimal</h3>
+        </div>
+      </div>
+    </div>
+    <div class="collection-side">
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Colección Urban — ropa hombre Maison Lúna" loading="lazy" />
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span>Hombre · 2025</span>
+            <h3>Urban Flow</h3>
+          </div>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80" alt="Colección Básicos esenciales Maison Lúna" loading="lazy" />
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span>Unisex · Essentials</span>
+            <h3>Los básicos</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CATÁLOGO ════════════════════ -->
+<section id="catalogo" aria-labelledby="cat-heading">
+  <p class="section-label">Catálogo de productos</p>
+  <h2 class="section-title" id="cat-heading">Nuestras <em>prendas</em></h2>
+  <div class="divider"></div>
+  <div class="products-filters" role="group" aria-label="Filtros de categoría">
+    <button class="filter-btn active" data-filter="all">Todo</button>
+    <button class="filter-btn" data-filter="mujer">Mujer</button>
+    <button class="filter-btn" data-filter="hombre">Hombre</button>
+    <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Products injected by JS -->
+  </div>
+  <div class="see-more-wrap">
+    <button class="btn-outline" onclick="showToast('Cargando más productos…')">Ver más productos</button>
+  </div>
+</section>
+
+<!-- ════════════════════ PROMO BANNER ════════════════════ -->
+<div class="promo-banner reveal" role="complementary" aria-label="Promoción especial">
+  <div>
+    <h2>Envío gratis en compras <em>mayores a $250.000</em></h2>
+    <p>Aplica para toda Colombia. Despachos en 2–4 días hábiles desde Medellín. Sin costo adicional en todas nuestras sucursales.</p>
+    <a href="#contacto" class="btn-white">Más información</a>
+  </div>
+  <div style="font-family:var(--serif);font-size:clamp(4rem,8vw,8rem);font-weight:300;color:rgba(255,255,255,.07);text-align:right;line-height:1;">MAISON<br/>LÚNA</div>
+</div>
+
+<!-- ════════════════════ SUCURSALES ════════════════════ -->
+<section id="sucursales" aria-labelledby="suc-heading">
+  <div class="text-center">
+    <p class="section-label">Encuéntranos</p>
+    <h2 class="section-title" id="suc-heading">Nuestras <em>sucursales</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="branches-grid">
+
+    <article class="branch-card reveal">
+      <div class="branch-img">
+        <img src="https://images.unsplash.com/photo-1555529771-122e5d9f2341?w=600&q=80" alt="Tienda Maison Lúna El Poblado, Medellín" loading="lazy" />
+      </div>
+      <div class="branch-body">
+        <p class="branch-city">Medellín</p>
+        <h3 class="branch-name">Maison Lúna El Poblado</h3>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Calle 10 #43E-31, El Poblado, Medellín</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lun–Sáb: 10:00–20:00 · Dom: 11:00–18:00</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 5 5l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+57 604 444 0001</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="branch-card reveal">
+      <div class="branch-img">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=80" alt="Tienda Maison Lúna Zona Rosa, Bogotá" loading="lazy" />
+      </div>
+      <div class="branch-body">
+        <p class="branch-city">Bogotá</p>
+        <h3 class="branch-name">Maison Lúna Zona Rosa</h3>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Calle 82 #11-37, Zona Rosa, Bogotá</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lun–Sáb: 10:00–20:00 · Dom: 11:00–18:00</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 5 5l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+57 601 444 0002</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="branch-card reveal">
+      <div class="branch-img">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80" alt="Tienda Maison Lúna San Fernando, Cali" loading="lazy" />
+      </div>
+      <div class="branch-body">
+        <p class="branch-city">Cali</p>
+        <h3 class="branch-name">Maison Lúna San Fernando</h3>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Av. 9N #16-46, San Fernando, Cali</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lun–Sáb: 10:00–20:00 · Dom: 11:00–18:00</span>
+        </div>
+        <div class="branch-detail">
+          <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 5 5l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+57 602 444 0003</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ════════════════════ SOBRE NOSOTROS ════════════════════ -->
+<section id="nosotros" aria-labelledby="nos-heading" style="padding:0;">
+  <div class="nosotros-image">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Equipo y filosofía de Maison Lúna, tienda de ropa contemporánea" loading="lazy" />
+  </div>
+  <div class="nosotros-content reveal">
+    <p class="section-label">Nuestra historia</p>
+    <h2 class="section-title" id="nos-heading">Sobre <em>Maison Lúna</em></h2>
+    <div class="divider"></div>
+    <p>Nacimos en 2015 en Medellín con una convicción sencilla: la ropa debe contar quién eres sin que tengas que decir una palabra. Desde entonces hemos crecido a tres ciudades, manteniendo el mismo espíritu artesanal y la misma atención al detalle con que comenzamos.</p>
+    <p>Cada temporada curaduramos colecciones que equilibran la forma y la función, trabajando con tejidos de alta calidad y procesos de producción éticos y transparentes.</p>
+    <div class="nosotros-values">
+      <div class="value-item">
+        <h4>Diseño consciente</h4>
+        <p>Prendas pensadas para durar, no para descartarse.</p>
+      </div>
+      <div class="value-item">
+        <h4>Producción ética</h4>
+        <p>Trabajamos con talleres locales certificados.</p>
+      </div>
+      <div class="value-item">
+        <h4>Calidad garantizada</h4>
+        <p>Revisamos cada prenda antes de ponerla en venta.</p>
+      </div>
+      <div class="value-item">
+        <h4>Comunidad</h4>
+        <p>Más de 15.000 clientes confían en nuestra marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CONTACTO ════════════════════ -->
+<section id="contacto" aria-labelledby="con-heading">
+  <p class="section-label">¿Hablamos?</p>
+  <h2 class="section-title" id="con-heading">Contáctanos</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Correo electrónico</p>
+          <p class="contact-value">hola@maisonluna.co</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 5 5l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">WhatsApp</p>
+          <p class="contact-value">+57 300 000 0000</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Atención al cliente</p>
+          <p class="contact-value">Lun–Vie: 8:00–18:00</p>
+        </div>
+      </div>
+      <p style="font-size:.82rem;color:var(--mid-grey);line-height:1.9;margin-top:1rem;">Nuestro equipo responde en un máximo de 24 horas hábiles. Para cambios o devoluciones, también puedes acudir a cualquiera de nuestras sucursales físicas.</p>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleForm(event)" aria-label="Formulario de contacto">
+        <input type="text" name="nombre" placeholder="Tu nombre" required aria-label="Nombre" />
+        <input type="email" name="email" placeholder="Correo electrónico" required aria-label="Correo" />
+        <select name="tema" aria-label="Tema de consulta">
+          <option value="">Selecciona el tema</option>
+          <option>Consulta sobre producto</option>
+          <option>Estado de pedido</option>
+          <option>Cambios y devoluciones</option>
+          <option>Otro</option>
+        </select>
+        <textarea name="mensaje" placeholder="¿En qué podemos ayudarte?" required aria-label="Mensaje"></textarea>
+        <button type="submit" class="btn-primary" style="width:100%;text-align:center;">Enviar mensaje</button>
+        <p style="font-size:.72rem;color:var(--mid-grey);">Tus datos son tratados conforme a nuestra <a href="#legales" style="color:var(--accent);">política de privacidad</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LEGALES ════════════════════ -->
+<section id="legales" aria-labelledby="leg-heading">
+  <p class="section-label">Información legal</p>
+  <h2 class="section-title" id="leg-heading">Políticas y <em>condiciones</em></h2>
+  <div class="divider"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" onclick="openTab(event,'privacidad')">Privacidad</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event,'terminos')">Términos y condiciones</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event,'devoluciones')">Cambios y devoluciones</button>
+  </div>
+
+  <div id="privacidad" class="tab-content active">
+    <div class="legal-text">
+      <h3>Tratamiento de datos personales</h3>
+      <p>Maison Lúna S.A.S., con NIT 900.000.000-0, actúa como responsable del tratamiento de los datos personales que usted nos proporciona, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+      <h3>¿Qué datos recopilamos?</h3>
+      <ul>
+        <li>Nombre completo y datos de identificación</li>
+        <li>Dirección de correo electrónico y teléfono de contacto</li>
+        <li>Dirección de envío para procesamiento de pedidos</li>
+      </ul>
+      <h3>¿Para qué usamos sus datos?</h3>
+      <p>Únicamente para procesar pedidos, responder consultas y, con su autorización expresa, enviar comunicaciones sobre nuevas colecciones y promociones. No vendemos ni compartimos sus datos con terceros para fines comerciales.</p>
+      <h3>Derechos del titular</h3>
+      <p>Usted puede en cualquier momento conocer, actualizar, rectificar o eliminar sus datos escribiéndonos a privacidad@maisonluna.co.</p>
+    </div>
+  </div>
+
+  <div id="terminos" class="tab-content">
+    <div class="legal-text">
+      <h3>Uso del sitio</h3>
+      <p>Al navegar o realizar compras en maisonluna.co, usted acepta estos términos. Maison Lúna se reserva el derecho de modificar los precios, disponibilidad y condiciones de los productos sin previo aviso.</p>
+      <h3>Pedidos y pagos</h3>
+      <ul>
+        <li>Todos los precios están en pesos colombianos (COP) e incluyen IVA</li>
+        <li>El pedido se confirma únicamente tras la verificación del pago</li>
+        <li>Aceptamos tarjetas débito/crédito, PSE y efectivo en tiendas físicas</li>
+        <li>Nos reservamos el derecho de cancelar pedidos con errores de precio</li>
+      </ul>
+      <h3>Envíos</h3>
+      <p>Los despachos se realizan en 2–4 días hábiles desde Medellín. El tiempo de entrega puede variar según la ciudad de destino. Maison Lúna no se responsabiliza por demoras ocasionadas por la empresa transportadora.</p>
+      <h3>Propiedad intelectual</h3>
+      <p>Todo el contenido de este sitio (imágenes, textos, logos) es propiedad de Maison Lúna S.A.S. Está prohibida su reproducción sin autorización escrita.</p>
+    </div>
+  </div>
+
+  <div id="devoluciones" class="tab-content">
+    <div class="legal-text">
+      <h3>Política de cambios y devoluciones</h3>
+      <p>Queremos que estés completamente satisfecho con tu compra. Si por alguna razón no es así, puedes solicitar un cambio o devolución bajo las siguientes condiciones:</p>
+      <h3>Plazos</h3>
+      <ul>
+        <li>Tienes <strong>15 días calendario</strong> desde la fecha de recibo para solicitar cambio o devolución</li>
+        <li>Las prendas deben estar sin usar, con etiquetas originales y en su empaque</li>
+        <li>Artículos en promoción solo aplican para cambio de talla, no para devolución de dinero</li>
+      </ul>
+      <h3>¿Cómo solicitarlo?</h3>
+      <ul>
+        <li>Acude a cualquiera de nuestras sucursales físicas con el tiquete de compra</li>
+        <li>O escríbenos a cambios@maisonluna.co con el número de pedido y el motivo</li>
+        <li>Respondemos en máximo 48 horas hábiles</li>
+      </ul>
+      <h3>Reembolsos</h3>
+      <p>Si la devolución es aprobada, el reembolso se procesa al mismo medio de pago original en un plazo de 5–10 días hábiles. Para compras en efectivo en tienda, se realiza transferencia bancaria.</p>
+      <h3>Excepciones</h3>
+      <p>No aplican devoluciones en prendas de ropa interior, trajes de baño ni artículos personalizados, por razones de higiene y salud.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">MAISON LÚNA</span>
+      <p class="footer-about">Moda contemporánea con alma colombiana. Tres tiendas, una misma filosofía: vestir bien sin complicaciones.</p>
+      <div class="footer-social" aria-label="Redes sociales">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Pinterest">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.27-5.37 1.27-5.37s-.32-.65-.32-1.61c0-1.51.88-2.64 1.97-2.64.93 0 1.38.7 1.38 1.54 0 .94-.6 2.34-.91 3.64-.26 1.09.54 1.97 1.6 1.97 1.92 0 3.4-2.02 3.4-4.94 0-2.59-1.86-4.4-4.52-4.4-3.08 0-4.89 2.31-4.89 4.69 0 .93.36 1.92.8 2.46a.32.32 0 0 1 .07.31c-.08.34-.27 1.09-.3 1.24-.05.2-.17.24-.39.15-1.46-.68-2.37-2.82-2.37-4.54 0-3.69 2.68-7.09 7.73-7.09 4.06 0 7.21 2.89 7.21 6.75 0 4.03-2.54 7.27-6.07 7.27-1.19 0-2.3-.62-2.68-1.35l-.73 2.71c-.26 1.02-.98 2.29-1.46 3.06.7.22 1.44.34 2.2.34 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#colecciones">Colecciones</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li><a href="#nosotros">Sobre nosotros</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#legales" onclick="openTab(null,'devoluciones')">Cambios y devoluciones</a></li>
+        <li><a href="#legales" onclick="openTab(null,'terminos')">Guía de tallas</a></li>
+        <li><a href="#legales">Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:hola@maisonluna.co">hola@maisonluna.co</a></li>
+        <li><a href="tel:+573000000000">+57 300 000 0000</a></li>
+        <li><a href="#sucursales">3 sucursales en Colombia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Maison Lúna S.A.S. · NIT 900.000.000-0 · Todos los derechos reservados</p>
+    <div class="footer-bottom-links">
+      <a href="#legales" onclick="openTab(null,'privacidad')">Política de privacidad</a>
+      <a href="#legales" onclick="openTab(null,'terminos')">Términos y condiciones</a>
+      <a href="#legales" onclick="openTab(null,'devoluciones')">Devoluciones</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════ PRODUCT MODAL ════════════════════ -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+  <div class="modal">
+    <div class="modal-images" style="position:relative;">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <img id="modalImg" src="" alt="" style="height:100%;min-height:350px;" />
+    </div>
+    <div class="modal-body">
+      <p class="modal-tag" id="modalTag"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p class="modal-section">Talla</p>
+      <div class="modal-sizes" id="modalSizes"></div>
+      <a class="size-guide-link" href="#legales">Ver guía de tallas →</a>
+      <p class="modal-section">Color</p>
+      <div class="modal-colors" id="modalColors"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <p class="modal-material" id="modalMaterial"></p>
+      <button class="add-cart-btn" onclick="addToCart()">Agregar al carrito</button>
+      <p class="return-note">✓ Cambios y devoluciones en 15 días &nbsp;·&nbsp; Envío gratis desde $250.000</p>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ── PRODUCTS DATA ──
+  const products = [
+    {
+      id:1, name:'Camisa Lino Oversized', category:'mujer', tag:'Mujer · Camisas',
+      price:'$189.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1594938298603-c8148c4b4d9f?w=600&q=80',
+      badge:'Nuevo',
+      sizes:['XS','S','M','L','XL'],
+      colors:['#F5F2EE','#C9C0B0','#1A1A1A'],
+      desc:'Camisa holgada en lino natural de alto gramaje. Corte oversized pensado para llevar por fuera del pantalón. Ideal para el día a día o salidas informales.',
+      material:'<strong>Material:</strong> 100% lino europeo. Lavado a mano o máquina en frío.'
+    },
+    {
+      id:2, name:'Pantalón Wide Leg', category:'mujer', tag:'Mujer · Pantalones',
+      price:'$235.000', oldPrice:'$280.000',
+      img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80',
+      badge:'Promo', badgeClass:'promo',
+      sizes:['XS','S','M','L'],
+      colors:['#1A1A1A','#6B6B6B','#D4C9B8'],
+      desc:'Pantalón de corte ancho con tiro alto y caída impecable. Confeccionado en crepé de poliéster reciclado. Elástico en cintura para mayor comodidad.',
+      material:'<strong>Material:</strong> 95% poliéster reciclado, 5% elastano.'
+    },
+    {
+      id:3, name:'Blazer Estruturado', category:'hombre', tag:'Hombre · Sacos',
+      price:'$420.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80',
+      badge:'Bestseller',
+      sizes:['S','M','L','XL'],
+      colors:['#1A1A1A','#6B6B6B'],
+      desc:'Blazer con estructura clásica y solapa de punta. Interno forrado. Perfecto para ocasiones formales o semiformales. Disponible en dos colores base.',
+      material:'<strong>Material:</strong> 70% lana virgen, 30% poliéster. Limpieza en seco recomendada.'
+    },
+    {
+      id:4, name:'Camiseta Essential', category:'hombre', tag:'Hombre · Camisetas',
+      price:'$89.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+      badge:'Nuevo',
+      sizes:['XS','S','M','L','XL','XXL'],
+      colors:['#F5F2EE','#1A1A1A','#6B6B6B','#8B7355'],
+      desc:'Camiseta básica de cuello redondo en algodón peinado de 180 g/m². Corte regular, costuras reforzadas y sin abertura lateral para mayor durabilidad.',
+      material:'<strong>Material:</strong> 100% algodón peinado. Lavado a máquina 30°C.'
+    },
+    {
+      id:5, name:'Falda Midi Plisada', category:'mujer', tag:'Mujer · Faldas',
+      price:'$175.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1583496661160-fb5886a773dc?w=600&q=80',
+      badge:null,
+      sizes:['XS','S','M','L'],
+      colors:['#D4C9B8','#8B7355','#1A1A1A'],
+      desc:'Falda midi con plisado permanente y elástico en cintura. Caída fluida y versátil, perfecta para la oficina o eventos especiales.',
+      material:'<strong>Material:</strong> 100% poliéster de alta tenacidad. Lavado a mano en frío.'
+    },
+    {
+      id:6, name:'Bolso Cuero Vegano', category:'accesorios', tag:'Accesorios · Bolsos',
+      price:'$310.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80',
+      badge:'Eco',
+      sizes:['Único'],
+      colors:['#1A1A1A','#8B7355','#D4C9B8'],
+      desc:'Bolso estructurado fabricado en cuero vegano de alta resistencia. Cierre magnético, asa de mano y bandolera ajustable incluida. Capacidad: 8 litros.',
+      material:'<strong>Material:</strong> Cuero vegano PU. Limpieza con paño húmedo.'
+    },
+    {
+      id:7, name:'Chaqueta Denim Oversize', category:'hombre', tag:'Hombre · Chaquetas',
+      price:'$265.000', oldPrice:'$310.000',
+      img:'https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80',
+      badge:'Promo', badgeClass:'promo',
+      sizes:['S','M','L','XL'],
+      colors:['#6B6B6B','#1A1A1A'],
+      desc:'Chaqueta de denim de algodón reciclado. Corte oversized con botones metálicos y bolsillos frontales e internos. Tratamiento desgastado artesanal.',
+      material:'<strong>Material:</strong> 98% algodón reciclado, 2% elastano.'
+    },
+    {
+      id:8, name:'Pañuelo de Seda', category:'accesorios', tag:'Accesorios · Pañuelos',
+      price:'$65.000', oldPrice:null,
+      img:'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=80',
+      badge:null,
+      sizes:['Único'],
+      colors:['#D4C9B8','#8B7355','#F5F2EE','#1A1A1A'],
+      desc:'Pañuelo cuadrado 90×90 cm en seda natural con estampado geométrico. Puede usarse en el cuello, cabello, bolso o como accesorio de bolsillo.',
+      material:'<strong>Material:</strong> 100% seda natural. Lavado a mano o en seco.'
+    }
+  ];
+
+  // ── RENDER PRODUCTS ──
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+    grid.innerHTML = filtered.map(p => `
+      <article class="product-card reveal" onclick="openModal(${p.id})" tabindex="0" role="button" aria-label="Ver ${p.name}">
+        <div class="product-img">
+          ${p.badge ? `<span class="product-badge ${p.badgeClass||''}">${p.badge}</span>` : ''}
+          <img src="${p.img}" alt="${p.name} — Maison Lúna" loading="lazy" />
+          <div class="product-actions">
+            <button>Ver detalles</button>
+          </div>
+        </div>
+        <p class="product-category">${p.tag}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-price">
+          ${p.oldPrice ? `<span class="old">${p.oldPrice}</span>` : ''}${p.price}
+        </p>
+        <div class="product-sizes">
+          ${p.sizes.slice(0,4).map(s=>`<span class="size-dot">${s}</span>`).join('')}
+          ${p.sizes.length>4?`<span class="size-dot">+${p.sizes.length-4}</span>`:''}
+        </div>
+      </article>
+    `).join('');
+    observeReveal();
+  }
+
+  // ── FILTERS ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(btn.dataset.filter);
+    });
+  });
+
+  // ── MODAL ──
+  function openModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalImg').alt = p.name;
+    document.getElementById('modalTag').textContent = p.tag;
+    document.getElementById('modalTitle').textContent = p.name;
+    document.getElementById('modalPrice').innerHTML = (p.oldPrice?`<span class="old">${p.oldPrice}</span>`:'')+p.price;
+    document.getElementById('modalSizes').innerHTML = p.sizes.map((s,i)=>
+      `<button class="modal-size-btn${i===0?' active':''}" onclick="this.parentNode.querySelectorAll('.modal-size-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${s}</button>`
+    ).join('');
+    document.getElementById('modalColors').innerHTML = p.colors.map((c,i)=>
+      `<div class="color-swatch${i===0?' active':''}" style="background:${c}" onclick="this.parentNode.querySelectorAll('.color-swatch').forEach(b=>b.classList.remove('active'));this.classList.add('active')" title="${c}"></div>`
+    ).join('');
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalMaterial').innerHTML = p.material;
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').onclick = closeModal;
+  document.getElementById('productModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function addToCart() {
+    closeModal();
+    showToast('✓ Producto agregado al carrito');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── FORM ──
+  function handleForm(e) {
+    e.preventDefault();
+    showToast('✓ Mensaje enviado. Te respondemos en 24 h.');
+    e.target.reset();
+  }
+
+  // ── TABS ──
+  function openTab(e, id) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.getElementById(id).classList.add('active');
+    if (e && e.currentTarget) {
+      e.currentTarget.classList.add('active');
+      e.currentTarget.setAttribute('aria-selected','true');
+    } else {
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(b => { if (b.getAttribute('onclick').includes(id)) { b.classList.add('active'); b.setAttribute('aria-selected','true'); } });
+    }
+  }
+
+  // ── MOBILE MENU ──
+  document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.add('open');
+  document.getElementById('menuClose').onclick = () => document.getElementById('mobileMenu').classList.remove('open');
+  document.querySelectorAll('.mobile-link').forEach(a => {
+    a.onclick = () => document.getElementById('mobileMenu').classList.remove('open');
+  });
+
+  // ── REVEAL OBSERVER ──
+  function observeReveal() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  // ── INIT ──
+  renderProducts();
+  observeReveal();
+
+  // Keyboard nav for product cards
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.classList.contains('product-card')) e.target.click();
+  });
+</script>
+</body>
+</html>
